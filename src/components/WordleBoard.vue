@@ -1,13 +1,27 @@
 <script setup lang="ts">
-import { ref } from "vue";
+import { computed, ref } from "vue";
 
-defineProps<{ wordOfTheDay: string }>();
+const props = defineProps<{ wordOfTheDay: string }>();
+
+const guess = ref("");
+const guessInProgress = ref("");
+const isCorrect = computed(() => {
+  return guess.value === props.wordOfTheDay;
+});
 </script>
 
 <template>
-  <p>You Won!</p>
+  <p
+    v-if="guess.length"
+    v-text="isCorrect ? 'You Won!' : 'Better luck next time!'"
+  ></p>
   <label for="guess">Guess the word</label>
-  <input id="guess" type="text" />
+  <input
+    @keydown.enter="guess = guessInProgress"
+    v-model="guessInProgress"
+    id="guess"
+    type="text"
+  />
 </template>
 
 <style scoped></style>
