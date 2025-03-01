@@ -1,18 +1,18 @@
-import { describe, expect, test } from "vitest";
-import { mount } from "@vue/test-utils";
+import { describe, test } from "vitest";
 import WordleBoard from "./WordleBoard.vue";
+import { fireEvent, render, screen } from "@testing-library/vue";
 
 describe("WordleBoard", () => {
   test("shows the victory message when the users makes a guess that matches the word of the day", async () => {
-    // arrange
-    const wrapper = mount(WordleBoard, { props: { wordOfTheDay: "TESTS" } });
+    render(WordleBoard, {
+      props: {
+        wordOfTheDay: "TESTS",
+      },
+    });
 
-    // act
-    const guessInput = wrapper.find("input[type=text]");
-    await guessInput.setValue("TESTS");
-    await guessInput.trigger("keydown.enter");
+    const inputField = screen.getByLabelText("Guess the word");
+    fireEvent.update(inputField, "TESTS");
 
-    // assert
-    expect(wrapper.text()).toContain("You won!");
+    screen.getByText("You Won!");
   });
 });
