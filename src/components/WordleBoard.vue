@@ -1,11 +1,12 @@
 <script setup lang="ts">
 import { ref } from "vue";
 
-defineProps<{ msg: string }>();
+defineProps<{ wordOfTheDay: string }>();
 </script>
 
 <template>
-  <h1>{{ msg }}</h1>
+  <p>You won!</p>
+  <input type="text" />
 </template>
 
 <style scoped></style>
