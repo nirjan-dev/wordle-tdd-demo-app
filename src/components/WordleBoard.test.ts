@@ -34,4 +34,9 @@ describe("WordleBoard", () => {
     expect(screen.queryByText(winText)).toBeNull();
     expect(screen.queryByText(defeatText)).toBeNull();
   });
+
+  test("guesses should be case insensitive", async () => {
+    await typeAndSubmitGuess("tests");
+    screen.getByText(winText);
+  });
 });

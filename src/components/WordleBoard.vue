@@ -6,7 +6,7 @@ const props = defineProps<{ wordOfTheDay: string }>();
 const guess = ref("");
 const guessInProgress = ref("");
 const isCorrect = computed(() => {
-  return guess.value === props.wordOfTheDay;
+  return guess.value.toUpperCase() === props.wordOfTheDay.toUpperCase();
 });
 </script>
 
@@ -21,6 +21,7 @@ const isCorrect = computed(() => {
     v-model="guessInProgress"
     id="guess"
     type="text"
+    maxlength="5"
   />
 </template>
 
