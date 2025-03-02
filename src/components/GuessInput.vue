@@ -1,14 +1,4 @@
 <template>
-  <ul class="word">
-    <li
-      v-for="(letter, index) in guessInProgress.padEnd(5, ' ')"
-      :key="`${letter}-${index}`"
-      :data-letter="letter"
-      class="letter"
-      v-text="letter"
-    />
-  </ul>
-
   <input
     @keydown.enter="emits('updateGuess', guessInProgress)"
     v-model="guessInProgress"
@@ -18,12 +8,24 @@
     id="guess"
     type="text"
     maxlength="5"
+    ref="input"
   />
+
+  <ul class="word" @click="input?.focus()">
+    <li
+      v-for="(letter, index) in guessInProgress.padEnd(5, ' ')"
+      :key="`${letter}-${index}`"
+      :data-letter="letter"
+      class="letter"
+      v-text="letter"
+    />
+  </ul>
 </template>
 
 <script setup lang="ts">
-import { ref } from "vue";
+import { ref, useTemplateRef } from "vue";
 
+const input = useTemplateRef("input");
 const emits = defineEmits<{
   (e: "updateGuess", guess: string): void;
 }>();
@@ -42,6 +44,9 @@ function formatInput() {
 input {
   position: absolute;
   opacity: 0;
+}
+input:focus ~ .word .letter {
+  border-color: blue;
 }
 .word {
   list-style: none;
