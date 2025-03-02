@@ -8,6 +8,13 @@ const guessInProgress = ref("");
 const isCorrect = computed(() => {
   return guess.value.toUpperCase() === props.wordOfTheDay.toUpperCase();
 });
+
+function formatInput() {
+  guessInProgress.value = guessInProgress.value
+    .replace(/[^A-Z]/gi, "")
+    .slice(0, 5)
+    .toUpperCase();
+}
 </script>
 
 <template>
@@ -19,6 +26,7 @@ const isCorrect = computed(() => {
   <input
     @keydown.enter="guess = guessInProgress"
     v-model="guessInProgress"
+    @input="formatInput"
     id="guess"
     type="text"
     maxlength="5"

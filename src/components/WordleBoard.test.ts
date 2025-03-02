@@ -39,4 +39,20 @@ describe("WordleBoard", () => {
     await typeAndSubmitGuess("tests");
     screen.getByText(winText);
   });
+
+  test("update user input to only have 5 letter uppercase values", async () => {
+    await typeAndSubmitGuess("testing some input");
+    const inputField: HTMLInputElement =
+      screen.getByLabelText(/Guess the word/i);
+
+    expect(inputField.value).toBe("TESTI");
+  });
+
+  test("update user input to disregard non letter input", async () => {
+    await typeAndSubmitGuess("3245-*'?/}~`%!*&^#+_TESTS");
+    const inputField: HTMLInputElement =
+      screen.getByLabelText(/Guess the word/i);
+
+    expect(inputField.value).toBe("TESTS");
+  });
 });
